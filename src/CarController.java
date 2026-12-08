@@ -1,3 +1,4 @@
+import java.util.List;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -19,7 +20,7 @@ public class CarController {
     // The frame that represents this instance View of the MVC pattern
     CarView frame;
     // TODO A list of cars, modify if needed
-    ArrayList<Car> cars = new ArrayList<>();
+    CarModel model =new CarModel();  //creates objects from the list of cars in CarModel
 
     public void startTimer() {
 
@@ -34,8 +35,9 @@ public class CarController {
             int panelW = frame.drawPanel.getWidth();
             int panelH = frame.drawPanel.getHeight();
 
+            List<Car> cars= model.getCars(); //this list tells java what's on the lsit(cars in modelcar)
             for (int i = 0; i < cars.size(); i++) {
-                Car car = cars.get(i);
+                Car car = cars.get(i); //gives a car (From list)
                 car.move();
 
                 int x = (int) Math.round(car.getX());
@@ -62,58 +64,35 @@ public class CarController {
 
 
     void gas(int amount) {
-        double gas = ((double) amount) / 100;
-        for (Car car : cars) {
-            car.gas(gas);
-        }
-
+        model.gasAll((double)amount/100); //no need to create new objects now, we use from CarModel
     }
 
     void brake(int amount) {
-        double brake =((double) amount) / 100;
-        for (Car car : cars) {
-            car.brake(brake);
-        }
+        model.brakeAll((double) amount/100);
     }
 
     void turnLeft() {
-        for (Car car : cars) {
-            car.turnLeft();
-        }
+        model.turnLeftAll();
     }
 
     void turnRight() {
-        for (Car car : cars) {
-            car.turnRight();
-        }
+        model.turnRightAll();
     }
 
     void startEngine() {
-        for (Car car : cars) {
-            car.startEngine();
-        }
+        model.startAll();
     }
 
     void stopEngine() {
-        for (Car car : cars) {
-            car.stopEngine();
-        }
+        model.stopAll();
     }
 
     void turboOn() {
-        for (Car car : cars) {
-            if (car instanceof Saab95 saab) {
-                saab.setTurboOn();
-            }
-        }
+        model.turboOnAll();
     }
 
     void turboOff() {
-        for (Car car : cars) {
-            if (car instanceof Saab95 saab) {
-                saab.setTurboOff();
-            }
-        }
+        model.turboOffALL();
     }
 }
 
