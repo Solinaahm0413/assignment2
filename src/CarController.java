@@ -14,13 +14,16 @@ public class CarController {
     private final int delay = 50;
     // The timer is started with a listener (see below) that executes the statements
     // each step between delays.
-    private Timer timer = new Timer(delay, new TimerListener());
+    private final Timer timer = new Timer(delay, new TimerListener());
 
     // The frame that represents this instance View of the MVC pattern
     CarView frame;
     // TODO A list of cars, modify if needed
-    CarModel model =new CarModel();  //creates objects from the list of cars in CarModel
 
+    private final CarModel model;  //creates objects from the list of cars in CarModel
+    public CarController(CarModel model){
+        this.model = model;
+    }
     public void startTimer() {
 
         this.timer.start();
