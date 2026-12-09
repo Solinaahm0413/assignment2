@@ -2,7 +2,6 @@ import java.util.List;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 
 /*
  * This class represents the Controller part in the MVC pattern.
@@ -32,29 +31,13 @@ public class CarController {
      */
     private class TimerListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            int panelW = frame.drawPanel.getWidth();
-            int panelH = frame.drawPanel.getHeight();
-
+            model.update();  //moves the cars first
             List<Car> cars= model.getCars(); //this list tells java what's on the lsit(cars in modelcar)
-            for (int i = 0; i < cars.size(); i++) {
+            for (int i = 0; i < cars.size(); i++) { //reads car's position x and y
                 Car car = cars.get(i); //gives a car (From list)
-                car.move();
 
                 int x = (int) Math.round(car.getX());
                 int y = (int) Math.round(car.getY());
-                int w = frame.drawPanel.carImages.get(i).getWidth();
-                int h = frame.drawPanel.carImages.get(i).getHeight();
-
-                if (x < 0 || x + w > panelW || y < 0 || y + h > panelH) {
-                    car.stopEngine();
-                    car.invertDirection();
-
-                    x = Math.max(0, Math.min(x, panelW - w));
-                    y = Math.max(0, Math.min(y, panelH - h));
-                    car.setPosition(x, y);
-
-                    car.startEngine();
-                }
 
                 frame.drawPanel.moveit(i, x, y);
             }
