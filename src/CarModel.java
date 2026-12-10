@@ -4,62 +4,103 @@ import java.util.ArrayList;
 //Class that holds the list of cars
 public class CarModel {
     private final List <Car> cars =new ArrayList<>();
-        private final int areaWidth = 800;
-        private final int areaHeight = 560;
-        private final int carWidth = 100;
-        private final int carHeight = 60;
+    private final List<ModelListener> listeners = new ArrayList<>();
+
+    private final int areaWidth = 800;
+    private final int areaHeight = 560;
+    private final int carWidth = 100;
+    private final int carHeight = 60;
 
     public void addCar(Car car) {
-        cars.add(car); //puts a car in
+        cars.add(car);//puts a car in
+        notifyListeners();
     }
     public List<Car> getCars() {
-        return cars;
+        return new ArrayList<>(cars);
+    }
+    // Methods added to implement the observer pattern
+    public void addListener(ModelListener listener) {
+        if (!listeners.contains(listener)) {
+            listeners.add(listener);
+        }
     }
 
-    public void gasAll( double amount){
-        for (Car car: cars)
+    public void removeListener(ModelListener listener) {
+        listeners.remove(listener);
+    }
+
+    private void notifyListeners() {
+        List<Car> currentCars = getCars();
+
+        for (ModelListener listener : new ArrayList<>(listeners)) {
+            listener.modelUpdated(currentCars);
+        }
+    }
+
+    // car controls
+    public void gasAll(double amount) {
+        for (Car car : cars) {
             car.gas(amount);
+        }
+        notifyListeners();
     }
 
     public void brakeAll(double amount) {
-        for (Car car:cars)
+        for (Car car : cars) {
             car.brake(amount);
+        }
+        notifyListeners();
     }
 
+
     public void startAll() {
-        for (Car car:cars)
+        for (Car car : cars){
             car.startEngine();
+        }
+        notifyListeners();
     }
 
     public void stopAll() {
-        for (Car car:cars)
+        for (Car car:cars) {
             car.stopEngine();
+        }
+        notifyListeners();
     }
 
     public void turnRightAll() {
-        for (Car car:cars)
+        for (Car car:cars) {
             car.turnRight();
+        }
+        notifyListeners();
     }
 
     public void turnLeftAll() {
-        for (Car car:cars)
-            car.turnLeft();
-    }
-
-
-    public void turboOnAll(){
-        for (Car car:cars)
-            if (car instanceof Turbo t)
-                t.setTurboOn();
-
-    }
-
-    public void turboOffALL(){
         for (Car car:cars) {
-            if (car instanceof Turbo t)
-                t.setTurboOff();
+            car.turnLeft();
         }
+        notifyListeners();
     }
+
+
+    public void turboOnAll() {
+        for (Car car : cars) {
+            if (car instanceof Turbo t) {
+                t.setTurboOn();
+            }
+        }
+        notifyListeners();
+    }
+
+
+    public void turboOffAll() {
+        for (Car car : cars) {
+            if (car instanceof Turbo t) {
+                t.setTurboOff();
+            }
+        }
+        notifyListeners();
+    }
+
 
     public void update() {  //moves the cars and bounces at wall collisions
         for (Car car:cars){
@@ -73,11 +114,11 @@ public class CarModel {
 
                 x = Math.max(0, Math.min(x, areaWidth - carWidth));
                 y = Math.max(0, Math.min(y, areaHeight - carHeight));
-                car.setPosition(x, y);
 
+                car.setPosition(x, y);
                 car.startEngine();
             }
         }
+        notifyListeners();
     }
-
 }
