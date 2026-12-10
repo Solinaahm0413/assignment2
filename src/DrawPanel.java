@@ -5,49 +5,53 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.imageio.ImageIO;
 import javax.swing.*;
+import java.util.HashMap;
+import java.util.Map;
+
+
 
 // This panel represents the animated part of the view with the car images.
 
 public class DrawPanel extends JPanel {
     // Just a single image, TODO: Generalize
-    public final List<BufferedImage> carImages = new ArrayList<>();
+    private final Map<String, BufferedImage> carImages = new HashMap<>();
     // To keep track of a single car's position
-    public final List<Point> carPoints = new ArrayList<>();
-
-    // TODO: Make this general for all cars
-    void moveit(int index, int x, int y) {
-        carPoints.get(index).x = x;
-        carPoints.get(index).y = y;
-    }
+    private List<Car> cars = List.of();
 
     // Initializes the panel and reads the images
     public DrawPanel(int x, int y) {
         this.setDoubleBuffered(true);
         this.setPreferredSize(new Dimension(x, y));
-        this.setBackground(Color.green);
-        // Print an error message in case file is not found with a try/catch block
-        addCar("pics/Volvo240.jpg");
-        addCar("pics/Saab95.jpg");
-    }
-    private void addCar(String path) {
+
 
         try {
-            // You can remove the "pics" part if running outside of IntelliJ and
-            // everything is in the same folder.
-            // volvoImage = ImageIO.read(new File("Volvo240.jpg"));
-            carImages.add(ImageIO.read(DrawPanel.class.getResourceAsStream(path)));
-            carPoints.add(new Point());
-        } catch (IOException ex) {
-            ex.printStackTrace();
+            carImages.put("Volvo240",
+                    ImageIO.read(DrawPanel.class.getResourceAsStream("/pics/Volvo240.jpg")));
+
+            carImages.put("Saab95",
+                    ImageIO.read(DrawPanel.class.getResourceAsStream("/pics/Saab95.jpg")));
+
+        } catch (IOException | IllegalArgumentException e) {
+            e.printStackTrace();
         }
+    }
+
+    public void showCars(List<Car> cars) {
+        this.cars = List.copyOf(cars);
+        repaint();
     }
 
     // This method is called each time the panel updates/refreshes/repaints itself
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        for (int i = 0; i < carImages.size(); i++) {
-            g.drawImage(carImages.get(i), carPoints.get(i).x, carPoints.get(i).y, null); // see javadoc for more info on the parameters
+        for (Car car : cars) {
+            String carType = car.getClass().getSimpleName();
+            BufferedImage image = carImages.get(carType);
+
+            if (image != null) {
+                g.drawImage(image, (int) car.getX(), (int) car.getY(), null);
+            }
         }
     }
 }
