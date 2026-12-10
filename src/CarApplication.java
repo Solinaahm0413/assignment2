@@ -1,15 +1,12 @@
-void main() {
-    // Instance of this class
-    CarModel model = new CarModel();
-    CarController cc = new CarController(model);
-    Volvo240 volvo = new Volvo240();
-    Saab95 saab = new Saab95();
-    saab.setPosition(0, 100);
+public class CarApplication {
+    public static void main(String[] args) {
+        CarModel model = new CarModel();
 
-    model.addCar(volvo);
-    model.addCar(saab);
+        // Add your cars to the model here
 
-    // Start a new view and send a reference to the controller
-    new CarView("CarSim 1.0", cc);
-    cc.startTimer();
+        CarView view = new CarView("CarSim 1.0");
+        CarController cc = new CarController(model, view);
+
+        cc.startTimer();
+    }
 }

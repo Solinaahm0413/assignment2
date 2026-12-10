@@ -1,30 +1,33 @@
-import java.util.List;
+
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-/*
- * This class represents the Controller part in the MVC pattern.
- * Its responsibilities are to listen to the View and responds in a appropriate manner by
- * modifying the model state and the updating the view.
- */
-
 public class CarController {
+
     private final int delay = 50;
     private final Timer timer = new Timer(delay, new TimerListener());
 
+    private final CarModel model;
+    private final CarView view;
 
-    private final CarModel model;  //creates objects from the list of cars in CarModel
-    private CarView view;
-
-    public CarController(CarModel model){
+    public CarController(CarModel model, CarView view) {
         this.model = model;
-    }
-
-    public void setView(CarView view) {
         this.view = view;
+
+        // Register the view as an observer of the model
         model.addListener(view);
         view.modelUpdated(model.getCars());
+
+        // Connect the buttons to controller actions
+        view.addGasListener(e -> gas(view.getGasAmount()));
+        view.addBrakeListener(e -> brake(view.getGasAmount()));
+        view.addTurnLeftListener(e -> turnLeft());
+        view.addTurnRightListener(e -> turnRight());
+        view.addStartListener(e -> startEngine());
+        view.addStopListener(e -> stopEngine());
+        view.addTurboOnListener(e -> turboOn());
+        view.addTurboOffListener(e -> turboOff());
     }
 
     public void startTimer() {
@@ -33,18 +36,18 @@ public class CarController {
 
     // The timer only asks the model to update
     private class TimerListener implements ActionListener {
+        @Override
         public void actionPerformed(ActionEvent e) {
             model.update();
         }
     }
 
-
     void gas(int amount) {
-        model.gasAll((double)amount/100); //no need to create new objects now, we use from CarModel
+        model.gasAll((double) amount / 100);
     }
 
     void brake(int amount) {
-        model.brakeAll((double) amount/100);
+        model.brakeAll((double) amount / 100);
     }
 
     void turnLeft() {
@@ -71,5 +74,3 @@ public class CarController {
         model.turboOffAll();
     }
 }
-
-
