@@ -28,6 +28,8 @@ public class CarController {
         view.addStopListener(e -> stopEngine());
         view.addTurboOnListener(e -> turboOn());
         view.addTurboOffListener(e -> turboOff());
+        view.addAddCarListener(e -> addCar());
+        view.addRemoveCarListener(e -> model.removeCar());
     }
 
     public void startTimer() {
@@ -73,4 +75,18 @@ public class CarController {
     void turboOff() {
         model.turboOffAll();
     }
+
+    void addCar() {
+        Car car;
+
+        if (Math.random() < 0.5) {
+            car = new Volvo240();
+        } else {
+            car = new Saab95();
+        }
+
+        car.setPosition(0, 100);
+        model.addCar(car);
+    }
+
 }

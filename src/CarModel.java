@@ -11,9 +11,9 @@ public class CarModel {
     private final int carWidth = 100;
     private final int carHeight = 60;
 
-    //adding up to 10 cars
+    //adding up to 5 cars
     public void addCar(Car car) {
-        if (cars.size() < 10) {
+        if (cars.size() < 5) {
             cars.add(car);//puts a car in
             notifyListeners();
         }

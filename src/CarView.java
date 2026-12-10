@@ -27,6 +27,8 @@ public class CarView extends JFrame implements ModelListener {
 
     JButton startEngine = new JButton("Start all cars");
     JButton stopEngine = new JButton("Stop all cars");
+    JButton addCar = new JButton("Add car");
+    JButton removeCar = new JButton("Remove car");
 
     // Constructor
     public CarView(String framename) {
@@ -66,6 +68,15 @@ public class CarView extends JFrame implements ModelListener {
     public void addTurboOffListener(ActionListener listener) {
         turboOff.addActionListener(listener);
     }
+
+    public void addAddCarListener(ActionListener listener) {
+        addCar.addActionListener(listener);
+    }
+
+    public void addRemoveCarListener(ActionListener listener) {
+        removeCar.addActionListener(listener);
+    }
+
 
     // Gives the controller the current gas amount
     public int getGasAmount() {
@@ -107,6 +118,8 @@ public class CarView extends JFrame implements ModelListener {
         controlPanel.add(turboOff);
         controlPanel.add(turnLeft);
         controlPanel.add(turnRight);
+        controlPanel.add(addCar);
+        controlPanel.add(removeCar);
 
         controlPanel.setPreferredSize(new Dimension((X / 2) + 4, 200));
         controlPanel.setBackground(Color.CYAN);
