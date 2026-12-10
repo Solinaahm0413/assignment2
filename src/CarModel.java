@@ -11,10 +11,21 @@ public class CarModel {
     private final int carWidth = 100;
     private final int carHeight = 60;
 
+    //adding up to 10 cars
     public void addCar(Car car) {
-        cars.add(car);//puts a car in
-        notifyListeners();
+        if (cars.size() < 10) {
+            cars.add(car);//puts a car in
+            notifyListeners();
+        }
     }
+
+    public void removeCar() {
+        if (!cars.isEmpty()) { //Cant remove car if the list of cars is empty
+            cars.remove(cars.size() - 1);
+            notifyListeners();
+        }
+    }
+
     public List<Car> getCars() {
         return new ArrayList<>(cars);
     }
