@@ -68,7 +68,7 @@ public class CarController {
     }
 
     void turboOff() {
-        model.turboOffALL();
+        model.turboOffAll();
     }
 }
 
