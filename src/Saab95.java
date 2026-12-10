@@ -1,6 +1,6 @@
 import java.awt.*;
 
-public class Saab95 extends Car {
+public class Saab95 extends Car implements Turbo {
 
     private boolean turboOn; //turboOn is only used within the sublcass
 
