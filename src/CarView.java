@@ -1,5 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
+import java.util.List;
 
 /**
  * This class represents the full view of the MVC pattern of your car simulator.
@@ -9,7 +10,7 @@ import java.awt.*;
  * TODO: Write more actionListeners and wire the rest of the buttons
  **/
 
-public class CarView extends JFrame {
+public class CarView extends JFrame implements ModelListener{
     public static final int X = 800;
     public static final int Y = 800;
 
@@ -39,6 +40,12 @@ public class CarView extends JFrame {
     public CarView(String framename, CarController cc) {
         this.carC = cc;
         initComponents(framename);
+        carC.setView(this);
+    }
+
+    @Override
+    public void modelUpdated(List<Car> cars) {
+        drawPanel.showCars(cars);
     }
 
     // Sets everything in place and fits everything

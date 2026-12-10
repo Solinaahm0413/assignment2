@@ -10,41 +10,31 @@ import java.awt.event.ActionListener;
  */
 
 public class CarController {
-    // The delay (ms) corresponds to 20 updates/second (hz)
     private final int delay = 50;
-    // The timer is started with a listener (see below) that executes the statements
-    // each step between delays.
     private final Timer timer = new Timer(delay, new TimerListener());
 
-    // The frame that represents this instance View of the MVC pattern
-    CarView frame;
-    // TODO A list of cars, modify if needed
 
     private final CarModel model;  //creates objects from the list of cars in CarModel
+    private CarView view;
+
     public CarController(CarModel model){
         this.model = model;
     }
-    public void startTimer() {
 
-        this.timer.start();
+    public void setView(CarView view) {
+        this.view = view;
+        model.addListener(view);
+        view.modelUpdated(model.getCars());
     }
 
-    /* Each step, the TimerListener moves all cars in the list and tells the
-     * view to update its images. TODO Change this method to your needs.
-     */
+    public void startTimer() {
+        timer.start();
+    }
+
+    // The timer only asks the model to update
     private class TimerListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            model.update();  //moves the cars first
-            List<Car> cars= model.getCars(); //this list tells java what's on the lsit(cars in modelcar)
-            for (int i = 0; i < cars.size(); i++) { //reads car's position x and y
-                Car car = cars.get(i); //gives a car (From list)
-
-                int x = (int) Math.round(car.getX());
-                int y = (int) Math.round(car.getY());
-
-                frame.drawPanel.moveit(i, x, y);
-            }
-            frame.drawPanel.repaint();
+            model.update();
         }
     }
 
